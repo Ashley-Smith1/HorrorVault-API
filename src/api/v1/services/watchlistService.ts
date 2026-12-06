@@ -6,13 +6,13 @@ import {
 } from "../repositories/watchlistRepository";
 
 export const getAllWatchlist = async (): Promise<Watchlist[]> => {
-    return [];
+    return fetchAllWatchlist();
 };
 
 export const getWatchlistById = async (id: string): Promise<Watchlist | null> => {
-    return null;
+    return fetchWatchlistById(id);
 };
 
 export const createWatchlist = async (watchlist: Watchlist): Promise<Watchlist> => {
-    return watchlist;
+    return saveWatchlist(watchlist);
 };

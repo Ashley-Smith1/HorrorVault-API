@@ -1,4 +1,10 @@
 import request from "supertest";
+
+jest.mock("../src/config/firebaseConfig", () => ({
+    db: {},
+    auth: {}
+}));
+
 import app from "../src/app";
 
 describe("Health Check", () => {
