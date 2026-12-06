@@ -1,4 +1,9 @@
 import { Watchlist } from "../models/interfaces";
+import {
+    getAllWatchlist as fetchAllWatchlist,
+    getWatchlistById as fetchWatchlistById,
+    createWatchlist as saveWatchlist
+} from "../repositories/watchlistRepository";
 
 export const getAllWatchlist = async (): Promise<Watchlist[]> => {
     return [];
