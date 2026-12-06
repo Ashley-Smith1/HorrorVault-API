@@ -1,13 +1,18 @@
 import { Review } from "../models/interfaces";
+import {
+    getAllReviews as fetchAllReviews,
+    getReviewById as fetchReviewById,
+    createReview as saveReview
+} from "../repositories/reviewRepository";
 
 export const getAllReviews = async (): Promise<Review[]> => {
-    return [];
+    return fetchAllReviews();
 };
 
 export const getReviewById = async (id: string): Promise<Review | null> => {
-    return null;
+    return fetchReviewById(id);
 };
 
 export const createReview = async (review: Review): Promise<Review> => {
-    return review;
+    return saveReview(review);
 };
