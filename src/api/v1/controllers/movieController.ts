@@ -1,0 +1,44 @@
+import { Request, Response, NextFunction } from "express";
+import { Movie } from "../models/interfaces";
+import { getAllMovies as fetchAllMovies } from "../services/movieService";
+import { getMovieById as fetchMovieById } from "../services/movieService";
+import { createMovie as fetchCreateMovie } from "../services/movieService";
+
+export const getAllMovies = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const movies = await fetchAllMovies();
+        res.status(200).json({ data: movies });
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const getMovieById = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const { id } = req.params;
+
+        if (typeof id !== "string" || !id) {
+            return res.status(400).json({ error: "Invalid movie ID" });
+        }
+
+        const movie = await fetchMovieById(id);
+
+        if (!movie) {
+            return res.status(404).json({ error: "Movie not found" });
+        }
+
+        res.status(200).json({ data: movie });
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const createMovie = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const movieData: Movie = req.body;
+        const newMovie = await fetchCreateMovie(movieData);
+        res.status(201).json({ data: newMovie });
+    } catch (error) {
+        next(error);
+    }
+};
