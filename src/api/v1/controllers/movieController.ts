@@ -3,6 +3,7 @@ import { Movie } from "../models/interfaces";
 import { getAllMovies as fetchAllMovies } from "../services/movieService";
 import { getMovieById as fetchMovieById } from "../services/movieService";
 import { createMovie as fetchCreateMovie } from "../services/movieService";
+import { updateMovie as fetchUpdateMovie } from "../services/movieService";
 
 export const getAllMovies = async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -38,6 +39,29 @@ export const createMovie = async (req: Request, res: Response, next: NextFunctio
         const movieData: Movie = req.body;
         const newMovie = await fetchCreateMovie(movieData);
         res.status(201).json({ data: newMovie });
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const updateMovie = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+        const { id } = req.params;
+
+        if (typeof id !== "string" || !id) {
+            res.status(400).json({ error: "Invalid movie ID" });
+            return;
+        }
+
+        const movieData: Movie = req.body;
+        const updatedMovie = await fetchUpdateMovie(id, movieData);
+
+        if (!updatedMovie) {
+            res.status(404).json({ error: "Movie not found" });
+            return;
+        }
+
+        res.status(200).json({ data: updatedMovie });
     } catch (error) {
         next(error);
     }

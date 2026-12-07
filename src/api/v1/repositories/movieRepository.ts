@@ -33,3 +33,21 @@ export const createMovie = async (movie: Movie): Promise<Movie> => {
         id: docRef.id
     } as Movie;
 };
+
+export const updateMovie = async (id: string, movie: Movie): Promise<Movie | null> => {
+    const docRef = db.collection("movies").doc(id);
+    const doc = await docRef.get();
+
+    if (!doc.exists) {
+        return null;
+    }
+
+    await docRef.update({ ...movie });
+
+    const updatedDoc = await docRef.get();
+
+    return {
+        ...updatedDoc.data(),
+        id: updatedDoc.id
+    } as Movie;
+};
