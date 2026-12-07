@@ -3,7 +3,8 @@ import {
     getAllMovies as fetchAllMovies,
     getMovieById as fetchMovieById,
     createMovie as saveMovie,
-    updateMovie as modifyMovie
+    updateMovie as modifyMovie,
+    deleteMovie as removeMovie
 } from "../repositories/movieRepository";
 
 export const getAllMovies = async (): Promise<Movie[]> => {
@@ -20,4 +21,8 @@ export const createMovie = async (movie: Movie): Promise<Movie> => {
 
 export const updateMovie = async (id: string, movie: Movie): Promise<Movie | null> => {
     return modifyMovie(id, movie);
+};
+
+export const deleteMovie = async (id: string): Promise<boolean> => {
+    return removeMovie(id);
 };

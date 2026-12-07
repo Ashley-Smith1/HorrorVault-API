@@ -51,3 +51,15 @@ export const updateMovie = async (id: string, movie: Movie): Promise<Movie | nul
         id: updatedDoc.id
     } as Movie;
 };
+
+export const deleteMovie = async (id: string): Promise<boolean> => {
+    const docRef = db.collection("movies").doc(id);
+    const doc = await docRef.get();
+
+    if (!doc.exists) {
+        return false;
+    }
+
+    await docRef.delete();
+    return true;
+};

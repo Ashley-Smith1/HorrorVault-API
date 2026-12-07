@@ -4,6 +4,7 @@ import { getAllMovies as fetchAllMovies } from "../services/movieService";
 import { getMovieById as fetchMovieById } from "../services/movieService";
 import { createMovie as fetchCreateMovie } from "../services/movieService";
 import { updateMovie as fetchUpdateMovie } from "../services/movieService";
+import { deleteMovie as fetchDeleteMovie } from "../services/movieService";
 
 export const getAllMovies = async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -62,6 +63,26 @@ export const updateMovie = async (req: Request, res: Response, next: NextFunctio
         }
 
         res.status(200).json({ data: updatedMovie });
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const deleteMovie = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const { id } = req.params;
+
+        if (typeof id !== "string" || !id) {
+            return res.status(400).json({ error: "Invalid movie ID" });
+        }
+
+        const deleted = await fetchDeleteMovie(id);
+
+        if (!deleted) {
+            return res.status(404).json({ error: "Movie not found" });
+        }
+
+        res.status(204).send();
     } catch (error) {
         next(error);
     }
