@@ -33,3 +33,27 @@ export const createReview = async (review: Review): Promise<Review> => {
         id: docRef.id
     } as Review;
 };
+
+export const updateReview = async (id: string, review: Review): Promise<Review | null> => {
+    const docRef = db.collection("reviews").doc(id);
+    const doc = await docRef.get();
+    if (!doc.exists) {
+        return null;
+    }
+    await docRef.update({ ...review });
+    const updatedDoc = await docRef.get();
+    return {
+        ...updatedDoc.data(),
+        id: updatedDoc.id
+    } as Review;
+};
+
+export const deleteReview = async (id: string): Promise<boolean> => {
+    const docRef = db.collection("reviews").doc(id);
+    const doc = await docRef.get();
+    if (!doc.exists) {
+        return false;
+    }
+    await docRef.delete();
+    return true;
+};

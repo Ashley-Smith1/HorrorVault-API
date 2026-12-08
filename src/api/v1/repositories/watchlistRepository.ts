@@ -32,3 +32,29 @@ export const createWatchlist = async (watchlist: Watchlist): Promise<Watchlist> 
         id: docRef.id
     } as Watchlist;
 };
+
+export const updateWatchlist = async (id: string, watchlist: Watchlist): Promise<Watchlist | null> => {
+    const docRef = db.collection("watchlist").doc(id);
+    const doc = await docRef.get();
+
+    if (!doc.exists) {
+        return null;
+    }
+
+    await docRef.update({...watchlist});
+    const updatedDoc = await docRef.get();
+    return {
+        ...updatedDoc.data(),
+        id: updatedDoc.id
+    } as Watchlist;
+};
+
+export const deleteWatchlist = async (id: string): Promise<boolean> => {
+    const docRef = db.collection("watchlist").doc(id);
+    const doc = await docRef.get();
+    if (!doc.exists) {
+        return false;
+    }
+    await docRef.delete();
+    return true;
+};
