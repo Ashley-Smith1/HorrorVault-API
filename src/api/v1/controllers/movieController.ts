@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from "express";
-import { Movie } from "../models/interfaces";
+import { Movie, MovieFilters } from "../models/interfaces";
+import { movieQuerySchema } from "../schemas/movieSchema";
 import { getAllMovies as fetchAllMovies } from "../services/movieService";
 import { getMovieById as fetchMovieById } from "../services/movieService";
 import { createMovie as fetchCreateMovie } from "../services/movieService";
@@ -8,7 +9,21 @@ import { deleteMovie as fetchDeleteMovie } from "../services/movieService";
 
 export const getAllMovies = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        const movies = await fetchAllMovies();
+        // Validate query parameters
+        const { error, value } = movieQuerySchema.validate(req.query, {
+            abortEarly: false
+        });
+
+        if (error) {
+            return res.status(400).json({ error: error.details[0].message });
+        }
+
+        // Prepare validated filters
+        const filters: MovieFilters = value;
+
+        // Retrieve filtered and sorted movies
+        const movies = await fetchAllMovies(filters);
+
         res.status(200).json({ data: movies });
     } catch (error) {
         next(error);

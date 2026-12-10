@@ -1,23 +1,45 @@
 import { Router } from "express";
-import { getAllReviews, getReviewById, createReview, updateReview, deleteReview } from "../controllers/reviewController";
+import {
+    getAllReviews,
+    getReviewById,
+    createReview,
+    updateReview,
+    deleteReview
+} from "../controllers/reviewController";
+
 import { validateRequest } from "../middleware/validate";
 import { reviewSchema } from "../schemas/reviewSchema";
+import { authenticate } from "../middleware/authenticate";
+import { authorize } from "../middleware/authorize";
 
 const router: Router = Router();
 
-// GET /api/v1/reviews - Get all reviews
+// Public routes
 router.get("/", getAllReviews);
-
-// GET /api/v1/reviews/:id - Get a specific review
 router.get("/:id", getReviewById);
 
-// POST /api/v1/reviews - Create a new review
-router.post("/", validateRequest(reviewSchema), createReview);
+// Protected routes
+router.post(
+    "/",
+    authenticate,
+    authorize("user", "admin"),
+    validateRequest(reviewSchema),
+    createReview
+);
 
-// PUT /api/v1/reviews/:id - Update a specific review
-router.put("/:id", validateRequest(reviewSchema), updateReview);
+router.put(
+    "/:id",
+    authenticate,
+    authorize("user", "admin"),
+    validateRequest(reviewSchema),
+    updateReview
+);
 
-// DELETE /api/v1/reviews/:id - Delete a specific review
-router.delete("/:id", deleteReview);
+router.delete(
+    "/:id",
+    authenticate,
+    authorize("user", "admin"),
+    deleteReview
+);
 
 export default router;

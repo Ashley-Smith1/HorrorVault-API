@@ -23,3 +23,18 @@ export interface Review {
     comment: string;
     datePosted: string;
 }
+
+export interface MovieFilters {
+    genre?: string;
+    releaseYear?: number;
+    sortBy?: string;
+    sortOrder?: string;
+}
+
+export interface WatchlistResponse extends Watchlist {
+    movieTitle: string | null;
+}
+
+export interface ReviewResponse extends Review {
+    movieTitle: string | null;
+}

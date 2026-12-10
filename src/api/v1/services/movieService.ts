@@ -1,4 +1,4 @@
-import { Movie } from "../models/interfaces";
+import { Movie, MovieFilters } from "../models/interfaces";
 import {
     getAllMovies as fetchAllMovies,
     getMovieById as fetchMovieById,
@@ -7,8 +7,39 @@ import {
     deleteMovie as removeMovie
 } from "../repositories/movieRepository";
 
-export const getAllMovies = async (): Promise<Movie[]> => {
-    return fetchAllMovies();
+export const getAllMovies = async (filters?: MovieFilters): Promise<Movie[]> => {
+    let movies = await fetchAllMovies();
+
+    // Filter by genre
+    if (filters?.genre) {
+        movies = movies.filter(
+            (movie) => movie.genre.toLowerCase() === filters.genre!.toLowerCase()
+        );
+    }
+
+    // Filter by release year
+    if (filters?.releaseYear !== undefined) {
+        movies = movies.filter(
+            (movie) => movie.releaseYear === filters.releaseYear
+        );
+    }
+
+    // Sort by title
+    if (filters?.sortBy === "title") {
+        movies.sort((a, b) => a.title.localeCompare(b.title));
+    }
+
+    // Sort by release year
+    if (filters?.sortBy === "releaseYear") {
+        movies.sort((a, b) => a.releaseYear - b.releaseYear);
+    }
+
+    // Reverse the sorted results for descending order
+    if (filters?.sortBy && filters.sortOrder === "desc") {
+        movies.reverse();
+    }
+
+    return movies;
 };
 
 export const getMovieById = async (id: string): Promise<Movie | null> => {
